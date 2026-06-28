@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="base">
+        <div class="navbar">
+
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="erbario.html">Erbario</a></li>
+                <li><a href="plant-based.html">Plant-based</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html">Login/Sing Up</a></li>
+            </ul>
+        </div>
+        <div class="search">
+            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
+        </div>
+
+        <div id="intro">
+            <h2>
+                <div id="logo-calendario"></div>Calendario delle piante
+            </h2>
+            <p>
+                Ogni stagione dell'anno offre piante diverse da osservare e raccogliere in natura.
+                Qui sotto trovi, periodo per periodo, quali piante officinali è possibile
+                trovare spontanee.
+            </p>
+        </div>
+        <div class="filtri">
+            <select class="tipo">
+                <option value="Termine1">Termine1</option>
+                <option value="Termine2">Termine2</option>
+                <option value="Termine3">Termine3</option>
+                <option value="Termine4">Termine4</option>
+            </select>
+            <select class="tipo">
+                <option value="Termine1">Termine1</option>
+                <option value="Termine2">Termine2</option>
+                <option value="Termine3">Termine3</option>
+                <option value="Termine4">Nessuno</option>
+            </select>
+
+        </div>
+        <!-- Calendario ben visibile: una riga per stagione -->
+        <div id="calendario">
+            <div class="riga-stagione">
+                <div class="nome-stagione">Primavera<br><span>Mar - Mag</span></div>
+                <ul class="lista-piante">
+                    <li>Ortica</li>
+                    <li>Tarassaco</li>
+                    <li>Piantaggine</li>
+                    <li>Achillea</li>
+                </ul>
+            </div>
+
+            <div class="riga-stagione">
+                <div class="nome-stagione">Estate<br><span>Giu - Ago</span></div>
+                <ul class="lista-piante">
+                    <li>Camomilla</li>
+                    <li>Malva</li>
+                    <li>Lavanda</li>
+                    <li>Sambuco</li>
+                </ul>
+            </div>
+
+            <div class="riga-stagione">
+                <div class="nome-stagione">Autunno<br><span>Set - Nov</span></div>
+                <ul class="lista-piante">
+                    <li>Rosa canina</li>
+                    <li>Biancospino</li>
+                    <li>Viburno</li>
+                    <li>Equiseto</li>
+                </ul>
+            </div>
+
+            <div class="riga-stagione">
+                <div class="nome-stagione">Inverno<br><span>Dic - Feb</span></div>
+                <ul class="lista-piante">
+                    <li>Pino</li>
+                    <li>Liquirizia</li>
+                    <li>Timo</li>
+                    <li>Alloro</li>
+                </ul>
+            </div>
+        </div>
+        <video width="320" height="240" controls>
+            <source src="https://www.youtube.com/watch?v=o9tWN__rc5Y" type="video/mp4">
+        </video>
+    </div>
+
+
+</body>
+
+</html>

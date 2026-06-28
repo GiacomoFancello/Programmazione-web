@@ -1,0 +1,686 @@
+/* ==========================================================
+   ERBOLARIUM — style.css (Stile Botanico Minimalista)
+   Organizzato per sezione: ogni pagina raggruppa tutto il suo CSS
+   ========================================================== */
+
+
+/* ──────────────────────────────────────────────────────────
+   1. RESET E BASE GLOBALE
+   ────────────────────────────────────────────────────────── */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: #faf7f2;
+    /* Crema naturale e rilassante */
+    color: #2b352e;
+    /* Verde lavagna molto scuro per alta leggibilità */
+    line-height: 1.7;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   2. TIPOGRAFIA GLOBALE
+   ────────────────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Merriweather", serif;
+    color: #1a3c22;
+    /* Verde bosco profondo */
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 0.4em;
+}
+
+h2 {
+    font-size: 1.6em;
+    margin-bottom: 0.5em;
+}
+
+h3 {
+    font-size: 1.3em;
+    margin-bottom: 0.6em;
+}
+
+h4 {
+    font-size: 1.1em;
+}
+
+p {
+    margin-bottom: 1.2em;
+    color: #3a473f;
+    text-align: justify;
+}
+
+a {
+    color: #3b6b4c;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #1a3c22;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   3. COMPONENTI CONDIVISI (usati in più pagine)
+   ────────────────────────────────────────────────────────── */
+
+/* --- Navbar --- */
+.navbar {
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e6dfd5;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5em;
+}
+
+.navbar a {
+    font-family: "Merriweather", serif;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #4e5c52;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 4px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    color: #1a3c22;
+    border-bottom: 2px solid #3b6b4c;
+}
+
+/* --- Barra di ricerca --- */
+.search {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#cerca {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px 18px;
+    font-family: 'Lora', serif;
+    font-size: 0.95em;
+    border: 1px solid #c8bfae;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #2b352e;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#cerca:focus {
+    border-color: #3b6b4c;
+}
+
+/* --- Riquadro intro (usato in Erbario, Plant-based, Calendario, Blog) --- */
+#intro,
+#blog-header {
+    background-color: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 6px;
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+/* --- Loghi decorativi nei titoli h2 --- */
+#logo-erb,
+#logo-plant-base,
+#logo-calendario {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #3b6b4c;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* --- Card generica (Erbario, Plant-based, Blog) --- */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(26, 60, 34, 0.05);
+}
+
+/* --- Immagini botaniche nelle card --- */
+.image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #ebd9c8;
+    border-bottom: 1px solid #e6dfd5;
+}
+
+/* --- Testo interno alle card (h2, p, a) --- */
+.card h2,
+.card p,
+.card a {
+    padding: 15px 20px;
+}
+
+.card h2 {
+    padding-bottom: 5px;
+}
+
+.card p {
+    padding-top: 0;
+    padding-bottom: 10px;
+    font-size: 0.95em;
+    text-align: left;
+}
+
+.card a {
+    padding-top: 0;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Utility: nasconde elementi finché non attivati da JS */
+.hidden {
+    display: none;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   4. HOME (home.html)
+   ────────────────────────────────────────────────────────── */
+
+#home-body {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero con immagine di sfondo botanica */
+#home-hero {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 45px;
+    overflow: hidden;
+    background-image: url("/home/fancio/Scrivania/Web/img/home_img.svg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26, 60, 34, 0.12) 0%, rgba(26, 60, 34, 0.55) 100%);
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 24px;
+}
+
+.hero-overlay h1 {
+    color: #faf7f2;
+    letter-spacing: 1px;
+    margin-bottom: 0.3em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.hero-overlay p {
+    color: #f1ece0;
+    font-style: italic;
+    font-size: 1.15em;
+    text-align: center;
+    margin-bottom: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Testo introduttivo della Home */
+#text-home-intro {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#text-home-intro ul {
+    list-style-type: square;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+#text-home-intro li {
+    margin-bottom: 10px;
+    color: #3a473f;
+}
+
+@media (max-width: 600px) {
+    #home-hero {
+        height: 260px;
+    }
+
+    .hero-overlay h1 {
+        font-size: 1.8em;
+    }
+
+    .hero-overlay p {
+        font-size: 1em;
+    }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   5. ERBARIO (erbario.html)
+   ────────────────────────────────────────────────────────── */
+
+.base {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+}
+
+.filtri {
+
+    height: 5em;
+    width: 20em;
+    align-content: center;
+
+}
+
+.tipo {
+    margin-left: 1em;
+    height: 3em;
+    width: 7em;
+    border-radius: 2em;
+    color: white;
+    background-color: #3b6b4c;
+    text-align: center;
+}
+
+/* Lista delle card dell'erbario */
+#lista-erbario ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+#lista-erbario ul li {
+    color: #5c6b60;
+}
+
+/* Testo interno alle card dell'erbario */
+.erbario-plant-text {
+    padding: 20px;
+}
+
+.erbario-plant-text h3 {
+    margin-bottom: 5px;
+}
+
+.erbario-plant-text span {
+    display: block;
+    font-size: 0.95em;
+    color: #4e5c52;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   6. PLANT-BASED (plant-based.html)
+   ────────────────────────────────────────────────────────── */
+
+
+
+/* Plant-based condivide #lista-erbario e .erbario-plant-text
+   con l'Erbario — gli stili sono già definiti nella sezione 5. */
+
+
+/* ──────────────────────────────────────────────────────────
+   7. CALENDARIO (calendario.html)
+   ────────────────────────────────────────────────────────── */
+
+
+
+/* Riquadro principale del calendario */
+#calendario {
+    background-color: #ffffff;
+    border: 2px solid #3b6b4c;
+    border-radius: 6px;
+    padding: 10px 30px;
+    margin-bottom: 35px;
+}
+
+/* Riga per ogni stagione */
+.riga-stagione {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e6dfd5;
+}
+
+.riga-stagione:last-child {
+    border-bottom: none;
+}
+
+/* Nome della stagione (colonna sinistra) */
+.nome-stagione {
+    width: 150px;
+    flex-shrink: 0;
+    font-family: "Merriweather", serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #1a3c22;
+}
+
+.nome-stagione span {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: 0.75em;
+    color: #8a9690;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Elenco piante della stagione */
+.lista-piante {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lista-piante li {
+    background-color: #faf7f2;
+    border: 1px solid #c8bfae;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.95em;
+    color: #3a473f;
+}
+
+@media (max-width: 600px) {
+    .nome-stagione {
+        width: 100%;
+    }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   8. BLOG (blog.html)
+   ────────────────────────────────────────────────────────── */
+
+
+/* Barra azioni (pulsante + filtri) */
+#blog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#btn-nuova-lettura {
+    font-family: "Merriweather", serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: #faf7f2;
+    background-color: #3b6b4c;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#btn-nuova-lettura:hover {
+    background-color: #1a3c22;
+}
+
+/* Form di caricamento articolo */
+#form-nuova-lettura {
+    background-color: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 6px;
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+#form-nuova-lettura h3 {
+    margin-bottom: 1em;
+}
+
+#form-nuova-lettura form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#form-nuova-lettura label {
+    font-family: "Merriweather", serif;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #1a3c22;
+    margin-top: 12px;
+}
+
+#form-nuova-lettura input[type="text"],
+#form-nuova-lettura select,
+#form-nuova-lettura textarea {
+    font-family: 'Lora', serif;
+    font-size: 0.95em;
+    padding: 10px 14px;
+    border: 1px solid #c8bfae;
+    border-radius: 6px;
+    background-color: #faf7f2;
+    color: #2b352e;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+#form-nuova-lettura input[type="text"]:focus,
+#form-nuova-lettura select:focus,
+#form-nuova-lettura textarea:focus {
+    border-color: #3b6b4c;
+}
+
+#form-nuova-lettura input[type="file"] {
+    font-family: 'Lora', serif;
+    font-size: 0.9em;
+    padding: 8px 0;
+    color: #4e5c52;
+}
+
+/* Pulsanti azioni del form */
+#form-azioni {
+    display: flex;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+#btn-pubblica,
+#btn-annulla {
+    font-family: "Merriweather", serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#btn-pubblica {
+    color: #faf7f2;
+    background-color: #3b6b4c;
+    border: none;
+}
+
+#btn-pubblica:hover {
+    background-color: #1a3c22;
+}
+
+#btn-annulla {
+    color: #4e5c52;
+    background-color: transparent;
+    border: 1px solid #c8bfae;
+}
+
+#btn-annulla:hover {
+    color: #1a3c22;
+    border-color: #3b6b4c;
+}
+
+/* Griglia card del blog */
+#card-cointainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Meta-informazioni (autore, data, categoria) */
+.blog-meta {
+    display: block;
+    font-size: 0.82em;
+    color: #8a9690;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   8. LOGIN (login.html)
+   ────────────────────────────────────────────────────────── */
+#intro-login {
+    display: flex;
+    justify-content: center;
+}
+
+#login {
+
+    height: 20em;
+    width: 20em;
+    background-color: white;
+    border-radius: 4em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#login-form input {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    height: 2em;
+    width: 18em;
+}
+
+#login-form button {
+
+    height: 2.5em;
+    width: 8em;
+    text-align: center;
+    border-radius: 1em;
+    background-color: blue;
+    color: white;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    font-size: medium;
+}
+
+#login-form a {
+    color: blue;
+    font-size: medium;
+}
+
+/*SINGUP*/
+
+#intro-singup {
+    display: flex;
+    justify-content: center;
+}
+
+#singup {
+ 
+    height: 22em;
+    width: 22em;
+    background-color: white;
+    border-radius: 4em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#singup-form input {
+
+    height: 2em;
+    width: 18em;
+}
+
+#singup-form h3 {
+    text-align: center;
+}
+
+#singup-form button {
+
+    height: 2.0em;
+    width: 6em;
+    text-align: center;
+    border-radius: 1em;
+    background-color: blue;
+    color: white;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    font-size: medium;
+}
+
+#singup-form a {
+    color: blue;
+    font-size: medium;
+}

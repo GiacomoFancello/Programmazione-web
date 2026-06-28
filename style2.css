@@ -1,0 +1,210 @@
+
+
+/* ==========================================================
+   ERBOLARIUM — style.css (Stile Botanico Minimalista)
+   Modificato esclusivamente l'aspetto grafico e i colori
+   rispettando la struttura originale della pagina.
+   ========================================================== */
+
+/* 1. RESET E BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: #faf7f2; /* Crema naturale e rilassante */
+    color: #2b352e;            /* Verde lavagna molto scuro per alta leggibilità */
+    line-height: 1.7;
+}
+
+/* 2. TIPOGRAFIA */
+h1, h2, h3, h4 {
+    font-family: "Merriweather", serif;
+    color: #1a3c22; /* Verde bosco profondo della palette originale */
+    font-weight: 700;
+}
+
+h1 { font-size: 2.2em; margin-bottom: 0.4em; }
+h2 { font-size: 1.6em; margin-bottom: 0.5em; }
+h3 { font-size: 1.3em; margin-bottom: 0.6em; }
+h4 { font-size: 1.1em; }
+
+p {
+    margin-bottom: 1.2em;
+    color: #3a473f;
+    text-align: justify;
+}
+
+a {
+    color: #3b6b4c;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #1a3c22;
+}
+
+/* 3. NAVBAR */
+.navbar {
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e6dfd5;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5em;
+}
+
+.navbar a {
+    font-family: "Merriweather", serif;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #4e5c52;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 4px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    color: #1a3c22;
+    border-bottom: 2px solid #3b6b4c;
+}
+
+/* 4. BARRA DI RICERCA */
+.search {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#cerca {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px 18px;
+    font-family: 'Lora', serif;
+    font-size: 0.95em;
+    border: 1px solid #c8bfae;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #2b352e;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#cerca:focus {
+    border-color: #3b6b4c;
+}
+
+/* 5. CONTENITORI STRUTTURALI (HOME, ERBARIO, PLANT-BASED, BLOG) */
+#home-body, #erbario-base, #home-plant-base, #blog-base, #text-home-intro {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#intro, #blog-header {
+    background-color: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 6px;
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+/* Loghi decorativi interni ai titoli h2 */
+#logo-erb, #logo-plant-base {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #3b6b4c;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* 6. LISTE DI ELEMENTI E CARD */
+#lista-erbario ul, #card-cointainer {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Elementi li standard (es. Elemento 5, 6, 7) */
+#lista-erbario ul li {
+    color: #5c6b60;
+}
+
+/* Card specifiche dell'Erbario e del Blog */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(26, 60, 34, 0.05);
+}
+
+/* Immagini botaniche nelle card */
+.image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #ebd9c8; /* Tonalità neutra se l'immagine non carica */
+    border-bottom: 1px solid #e6dfd5;
+}
+
+/* Contenitori di testo interni alle card */
+.erbario-plant-text, .card h2, .card p, .card a {
+    padding: 15px 20px;
+}
+
+/* Azzeramento padding per elementi cumulativi per non sfasare il layout */
+.card h2 { padding-bottom: 5px; }
+.card p { padding-top: 0; padding-bottom: 10px; font-size: 0.95em; text-align: left; }
+.card a { padding-top: 0; font-weight: 600; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.erbario-plant-text {
+    padding: 20px;
+}
+
+.erbario-plant-text h3 {
+    margin-bottom: 5px;
+}
+
+.erbario-plant-text span {
+    display: block;
+    font-size: 0.95em;
+    color: #4e5c52;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Elenchi puntati della Home */
+#text-home-intro ul {
+    list-style-type: cubic-bezier;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+#text-home-intro li {
+    margin-bottom: 10px;
+    color: #3a473f;
+}

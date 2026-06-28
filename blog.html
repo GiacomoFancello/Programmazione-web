@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="base">
+        <div class="navbar">
+
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="erbario.html">Erbario</a></li>
+                <li><a href="plant-based.html">Plant-based</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html">Login/Sing Up</a></li>
+            </ul>
+        </div>
+        <div class="search">
+            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
+        </div>
+
+        <div id="blog-header">
+            <h1>Blog</h1>
+            <p>Curiosità sulle erbe, rimedi naturali e tradizioni fitoterapiche</p>
+        </div>
+
+        <!-- Barra azioni: caricamento nuova lettura + filtri -->
+        <div id="blog-actions">
+            <button id="btn-nuova-lettura" type="button">+ Carica una lettura</button>
+
+        </div>
+    </div>
+
+    <!-- Form di caricamento, nascosto finché l'utente non clicca il pulsante -->
+    <div id="form-nuova-lettura" class="hidden">
+        <h3>Carica una nuova lettura</h3>
+        <form action="#" method="post" enctype="multipart/form-data">
+            <label for="titolo-lettura">Titolo</label>
+            <input type="text" id="titolo-lettura" name="titolo" placeholder="Es. I benefici della camomilla" required>
+
+
+
+            <label for="testo-lettura">Testo dell'articolo</label>
+            <textarea id="testo-lettura" name="testo" rows="6" placeholder="Scrivi qui il tuo articolo..."
+                required></textarea>
+
+            <label for="immagine-lettura">Immagine di copertina</label>
+            <input type="file" id="immagine-lettura" name="immagine" accept="image/*">
+
+            <div id="form-azioni">
+                <button type="submit" id="btn-pubblica">Pubblica</button>
+                <button type="button" id="btn-annulla">Annulla</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Lista delle letture pubblicate dagli utenti -->
+    <div id="card-cointainer">
+        <div class="card">
+            <img src="img/propoli.jpg" class="image">
+            <div class="blog-card-text">
+                <span class="blog-meta">Mario Rossi · 12 Maggio 2025 · <em>Rimedi naturali</em></span>
+                <h2>Propoli</h2>
+                <p>La pròpoli è una sostanza resinosa che le api raccolgono dalle gemme e dalla corteccia delle piante,
+                    elaborata poi con cera, polline ed enzimi. Il colore varia dal giallo al marrone fino al nero...</p>
+                <a href="https://it.wikipedia.org/wiki/Propoli">Leggi articolo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img/tisana.jpg" class="image">
+            <div class="blog-card-text">
+                <span class="blog-meta">Giulia Bianchi · 3 Giugno 2025 · <em>Curiosità</em></span>
+                <h2>Tisana</h2>
+                <p>La tisana è una bevanda ottenuta dall'infusione di erbe, spezie o altri vegetali in acqua bollente,
+                    usata da secoli per le sue proprietà benefiche in modo del tutto naturale...</p>
+                <a href="https://valverbe.it/i-benefici-delle-tisane-la-guida-definitiva/">Leggi articolo</a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+</body>
+
+</html>
