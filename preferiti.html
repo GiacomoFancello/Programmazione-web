@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+    <script src="client_auth.js"></script>
+    <script src="client_navbar.js"></script>
+    <script src="client_preferiti.js" defer></script>
+    <title>Erbolarium - Preferiti</title>
+</head>
+
+<body>
+    <div class="base">
+        <div class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="erbario.html">Erbario</a></li>
+                <li><a href="plant-based.html">Plant-based</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html">Login/Sign Up</a></li>
+            </ul>
+        </div>
+
+        <div class="search">
+            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
+        </div>
+
+        <div id="intro">
+            <h2>I tuoi preferiti</h2>
+            <p>Qui trovi tutte le piante che hai salvato come preferiti.</p>
+        </div>
+
+        <div id="lista-preferiti" style="max-width:950px; margin:0 auto; padding:20px;">
+            <!-- Caricare dinamicamente -->
+        </div>
+
+        <a href="home.html" style="display:inline-block; margin:20px; color:#3b6b4c;">← Torna indietro</a>
+    </div>
+</body>
+</html>

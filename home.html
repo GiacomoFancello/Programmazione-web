@@ -11,25 +11,28 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
         rel="stylesheet">
+    <script src="client_auth.js"></script>
+    <script src="client_navbar.js"></script>
 </head>
 
- <div id="home-body">
+<body>
+    <div id="home-body">
         <div class="navbar">
 
             <ul>
                 <li><a href="home.html">Home</a></li>
                 <li><a href="erbario.html">Erbario</a></li>
                 <li><a href="plant-based.html">Plant-based</a></li>
-                  <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="login.html">Login/Sing Up</a></li>
             </ul>
         </div>
-        <div class="search">
-            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
-
-        </div>
-
+        <form id="search-form">
+            <div class="search">
+                <input type="search" id="cerca" name="q" placeholder="Cerca erba..." required>
+            </div>
+        </form>
 
     </div>
 
@@ -156,6 +159,67 @@
             scoperta e conoscenza della natura.
         </p>
     </div>
+
+    <div class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h4>Erbolarium</h4>
+                <p>Curiosità, rimedi e tradizioni dal mondo delle erbe</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="home.html">Home</a>
+                <a href="erbario.html">Erbario</a>
+                <a href="plant-based.html">Plant-based</a>
+                <a href="calendario.html">Calendario</a>
+                <a href="blog.html">Blog</a>
+                <a href="login.html">Login</a>
+            </nav>
+            <div class="footer-copy">
+                <small>© <span id="year"></span> Erbolarium — Tutti i diritti riservati</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('search-form');
+            const input = document.getElementById('cerca');
+            const intro = document.getElementById('text-home-intro');
+
+            if (form && input) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const value = input.value.trim();
+                    if (!value) return;
+                    window.location.href = `erbario.html?search=${encodeURIComponent(value)}`;
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const value = input.value.trim();
+                        if (!value) return;
+                        window.location.href = `erbario.html?search=${encodeURIComponent(value)}`;
+                    }
+                });
+            }
+
+            if (intro) {
+                const revealIntro = () => {
+                    if (window.scrollY > 120) {
+                        intro.classList.add('slideUp');
+                    }
+                };
+
+                revealIntro();
+                window.addEventListener('scroll', revealIntro, { passive: true });
+            }
+        });
+    </script>
 </body>
 
 </html>

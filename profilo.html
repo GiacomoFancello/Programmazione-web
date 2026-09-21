@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+    <script src="client_auth.js"></script>
+    <script src="client_navbar.js"></script>
+    <title>Erbolarium - Profilo</title>
+</head>
+
+<body>
+    <div class="base">
+        <div class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="erbario.html">Erbario</a></li>
+                <li><a href="plant-based.html">Plant-based</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html">Login/Sign Up</a></li>
+            </ul>
+        </div>
+
+        <div class="search">
+            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
+        </div>
+
+        <div id="intro">
+            <h2>I tuoi dati</h2>
+            <p>Visualizza e gestisci i tuoi informazioni personali.</p>
+        </div>
+
+        <div id="form-profilo" class="form-container">
+            <form id="profilo-form">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="cognome">Cognome</label>
+                <input type="text" id="cognome" name="cognome" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" disabled>
+
+                <label for="compleanno">Data di nascita</label>
+                <input type="date" id="compleanno" name="compleanno" required>
+
+                <label for="password">Nuova password (lascia vuoto per mantenere la stessa)</label>
+                <input type="password" id="password" name="password" minlength="8">
+
+                <button type="submit" id="btn-salva">Salva modifiche</button>
+                <a href="home.html" style="display:inline-block; margin-top:1em; color:#3b6b4c;">← Torna indietro</a>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!auth.isAuthenticated()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const utente = auth.getUtente();
+            document.getElementById('nome').value = utente.nome || '';
+            document.getElementById('cognome').value = utente.cognome || '';
+            document.getElementById('email').value = utente.email || '';
+            document.getElementById('compleanno').value = utente.compleanno || '';
+
+            document.getElementById('profilo-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const nome = document.getElementById('nome').value;
+                const cognome = document.getElementById('cognome').value;
+                const compleanno = document.getElementById('compleanno').value;
+                const password = document.getElementById('password').value || utente.password;
+
+                try {
+                    const res = await fetch('/api/auth/update', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${auth.getToken()}`
+                        },
+                        body: JSON.stringify({ nome, cognome, compleanno, password })
+                    });
+
+                    if (res.ok) {
+                        localStorage.setItem('utente', JSON.stringify({ ...utente, nome, cognome, compleanno }));
+                        alert('Profilo aggiornato con successo');
+                    } else {
+                        alert('Errore nell\'aggiornamento del profilo');
+                    }
+                } catch (err) {
+                    alert('Errore di connessione');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

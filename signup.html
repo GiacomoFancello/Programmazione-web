@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+        rel="stylesheet">
+    <script src="client_auth.js"></script>
+
+    <title>Erbolarium - Sign Up</title>
+</head>
+
+<body>
+    <div class="base">
+        <div class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="erbario.html">Erbario</a></li>
+                <li><a href="plant-based.html">Plant-based</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html">Login/Sign Up</a></li>
+            </ul>
+        </div>
+
+        <div class="search">
+            <input type="search" id="cerca" name="q" placeholder="Cerca sul sito..." required>
+        </div>
+
+        <!-- ID allineati al tuo CSS (singup) -->
+        <div id="intro-signup">
+            <div id="signup">
+                <form id="signup-form">
+                    <h3>Erbolarium</h3>
+
+                    <label for="nome">Nome</label><br>
+                    <input type="text" id="nome" name="nome" required><br>
+
+                    <label for="cognome">Cognome</label><br>
+                    <input type="text" id="cognome" name="cognome" required><br>
+
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" required><br>
+
+                    <label for="password">Password</label><br>
+                    <input type="password" id="password" name="password" minlength="8" required><br>
+
+                    <label for="compleanno">Data di nascita</label><br>
+                    <input type="date" id="compleanno" name="compleanno" required><br><br>
+
+                    <button type="submit" id="btnSignup">Conferma</button><br><br>
+
+                    <div id="messaggio-signup" style="color: red;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h4>Erbolarium</h4>
+                <p>Curiosità, rimedi e tradizioni dal mondo delle erbe</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="home.html">Home</a>
+                <a href="erbario.html">Erbario</a>
+                <a href="plant-based.html">Plant-based</a>
+                <a href="calendario.html">Calendario</a>
+                <a href="blog.html">Blog</a>
+                <a href="login.html">Login</a>
+            </nav>
+            <div class="footer-copy">
+                <small>© <span id="year"></span> Erbolarium — Tutti i diritti riservati</small>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

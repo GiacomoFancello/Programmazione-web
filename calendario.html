@@ -10,6 +10,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
         rel="stylesheet">
+    <script src="client_auth.js"></script>
+    <script src="client_navbar.js"></script>
+    <script src="client_calendar.js" defer></script>
 </head>
 
 <body>
@@ -39,21 +42,45 @@
                 trovare spontanee.
             </p>
         </div>
-        <div class="filtri">
-            <select class="tipo">
-                <option value="Termine1">Termine1</option>
-                <option value="Termine2">Termine2</option>
-                <option value="Termine3">Termine3</option>
-                <option value="Termine4">Termine4</option>
-            </select>
-            <select class="tipo">
-                <option value="Termine1">Termine1</option>
-                <option value="Termine2">Termine2</option>
-                <option value="Termine3">Termine3</option>
-                <option value="Termine4">Nessuno</option>
-            </select>
 
+        <div id="calendar-multistep" class="calendar-search-panel">
+            <div id="calendar-step-1" class="calendar-step">
+                <h3>Passo 1: scegli una caratteristica</h3>
+                <select id="calendar-category">
+                    <option value="">Seleziona</option>
+                    <option value="ambiente">Ambiente</option>
+                    <option value="uso">Uso</option>
+                    <option value="stagione">Stagione</option>
+                    <option value="terreno">Terreno</option>
+                </select>
+                <button type="button" id="calendar-next-step">Avanti</button>
+            </div>
+
+            <div id="calendar-step-2" class="calendar-step hidden">
+                <h3>Passo 2: scegli un sottofiltro</h3>
+                <div id="calendar-subfilters"></div>
+                <div class="calendar-actions">
+                    <button type="button" id="calendar-back">Indietro</button>
+                    <button type="button" id="calendar-continue">Continua</button>
+                </div>
+            </div>
+
+            <div id="calendar-step-3" class="calendar-step hidden">
+                <h3>Passo 3: conferma la ricerca</h3>
+                <p id="calendar-summary">Nessuna selezione.</p>
+                <div class="calendar-actions">
+                    <button type="button" id="calendar-back-2">Indietro</button>
+                    <button type="button" id="calendar-search-simili">Esegui ricerca</button>
+                </div>
+            </div>
+
+            <div id="calendar-step-4" class="calendar-step hidden">
+                <h3>Passo 4: piante trovate</h3>
+                <ul id="calendar-results"></ul>
+                <button type="button" id="calendar-reset">Nuova ricerca</button>
+            </div>
         </div>
+
         <!-- Calendario ben visibile: una riga per stagione -->
         <div id="calendario">
             <div class="riga-stagione">
@@ -96,12 +123,49 @@
                 </ul>
             </div>
         </div>
-        <video width="320" height="240" controls>
-            <source src="https://www.youtube.com/watch?v=o9tWN__rc5Y" type="video/mp4">
-        </video>
+     <iframe 
+  class="video-calendario" 
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+  title="YouTube video player" 
+  allowfullscreen>
+</iframe>
+<iframe 
+  class="video-calendario" 
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+  title="YouTube video player" 
+  allowfullscreen>
+</iframe>
+<iframe 
+  class="video-calendario" 
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+  title="YouTube video player" 
+  allowfullscreen>
+</iframe>
     </div>
 
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h4>Erbolarium</h4>
+                <p>Curiosità, rimedi e tradizioni dal mondo delle erbe</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="home.html">Home</a>
+                <a href="erbario.html">Erbario</a>
+                <a href="plant-based.html">Plant-based</a>
+                <a href="calendario.html">Calendario</a>
+                <a href="blog.html">Blog</a>
+                <a href="login.html">Login</a>
+            </nav>
+            <div class="footer-copy">
+                <small>© <span id="year"></span> Erbolarium — Tutti i diritti riservati</small>
+            </div>
+        </div>
+    </footer>
 
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 
 </html>
