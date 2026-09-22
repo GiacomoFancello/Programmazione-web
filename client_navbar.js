@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    function renderUserIcon() {
+    function renderUserIcon() { //creazione icona utente
         let userItem = navbar.querySelector('.user-item');
 
         if (auth.isAuthenticated()) {
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.getElementById('user-icon-btn').addEventListener('click', toggleDropdown);
 
-            document.addEventListener('click', (e) => {
+            document.addEventListener('click', (e) => {    //se l'utente clicca in un punto qualsiasi fuori dal blocco chiude il menu a tendina
                 const dropdown = document.getElementById('user-dropdown');
                 const icon = document.getElementById('user-icon-btn');
                 if (!e.target.closest('.user-item') && dropdown && !dropdown.classList.contains('hidden')) {
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = 'home.html';
     };
 
-    window.toggleDropdown = () => {
+    window.toggleDropdown = () => {  //visine/nascoste menu a tendina
         const dropdown = document.getElementById('user-dropdown');
         if (dropdown) {
             dropdown.classList.toggle('hidden');

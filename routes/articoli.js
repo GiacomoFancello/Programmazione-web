@@ -2,14 +2,13 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 const jwt = require('jsonwebtoken');
-const multer = require('multer');
+const multer = require('multer'); //libreria node
 const path = require('path');
 
-const SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
-
+const SECRET_KEY = process.env.JWT_SECRET || 'your-secret-key-change-in-production'; //recupera la chiave segreta dal file .env 
 // Configurazione multer
 const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
+    destination: (req, file, cb) => {   //definisce il percorso per salvare il file 
         cb(null, path.join(__dirname, '../img'));
     },
     filename: (req, file, cb) => {
@@ -17,7 +16,7 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage, fileFilter: (req, file, cb) => {
+const upload = multer({ storage, fileFilter: (req, file, cb) => { //configurazione di multer (dove salvare->storage, fileFilter->funzione per filtrare i file)
     if (file.mimetype.startsWith('image/')) {
         cb(null, true);
     } else {
@@ -27,12 +26,12 @@ const upload = multer({ storage, fileFilter: (req, file, cb) => {
 
 // Middleware per verificare token
 const verifyToken = (req, res, next) => {
-    const token = req.headers.authorization?.split(' ')[1];
+    const token = req.headers.authorization?.split(' ')[1];  //fa l'operazione solo se autorizzato 
     if (!token) {
         return res.status(401).json({ error: 'Token non fornito' });
     }
     try {
-        const decoded = jwt.verify(token, SECRET_KEY);
+        const decoded = jwt.verify(token, SECRET_KEY); //controllo  validità token
         req.userId = decoded.id;
         next();
     } catch (err) {

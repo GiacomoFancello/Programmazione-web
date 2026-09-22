@@ -1,17 +1,4 @@
-/* ============================================================
-   client_search.js — Ricerca globale Erbolarium
-   Va incluso in TUTTE le pagine, dopo client_navbar.js:
-       <script src="client_search.js" defer></script>
 
-   Come funziona:
-   1. Assegna automaticamente un id "pianta-<slug>" agli elementi
-      di erbario.html, plant-based.html e calendario.html
-      (anche a quelli inseriti dinamicamente, via MutationObserver).
-   2. Mostra un menu a tendina sotto la barra di ricerca con
-      nome + pagina in cui si trova la voce.
-   3. Al click naviga a  pagina.html#pianta-<slug>  e, arrivato lì,
-      scrolla sull'elemento e lo evidenzia.
-   ============================================================ */
 
 (() => {
     'use strict';

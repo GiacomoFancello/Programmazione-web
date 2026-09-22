@@ -1,9 +1,11 @@
 class AuthManager {
+    // 1. Carica la sessione salvata dal browser
     constructor() {
         this.token = localStorage.getItem('token');
         this.utente = localStorage.getItem('utente') ? JSON.parse(localStorage.getItem('utente')) : null;
     }
 
+    // 2. Invia i dati al server e salva il token in caso di successo
     async signup(nome, cognome, email, password, compleanno) {
         try {
             const res = await fetch('/api/auth/signup', {
@@ -28,6 +30,7 @@ class AuthManager {
         }
     }
 
+    // 3. Autentica l'utente e memorizza la sessione
     async login(email, password) {
         try {
             const res = await fetch('/api/auth/login', {
@@ -52,6 +55,7 @@ class AuthManager {
         }
     }
 
+    // 4. Cancella la sessione locale
     logout() {
         localStorage.removeItem('token');
         localStorage.removeItem('utente');
@@ -59,6 +63,7 @@ class AuthManager {
         this.utente = null;
     }
 
+    // 5. Verifiche e Getters
     isAuthenticated() {
         return !!this.token && !!this.utente;
     }
@@ -72,5 +77,5 @@ class AuthManager {
     }
 }
 
-// Crea istanza globale
+// Istanza accessibile globalmente
 window.auth = new AuthManager();

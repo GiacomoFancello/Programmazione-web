@@ -1,8 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Controlla se l'autenticazione è disponibile
     const auth = window.auth;
 
+    // Placeholder dove viene creato il form dinamicamente
     const formPlaceholder = document.getElementById('form-placeholder');
-    let formNuovaLettura = document.getElementById('form-nuova-lettura'); // potrebbe essere creato dinamicamente
+    let formNuovaLettura = document.getElementById('form-nuova-lettura');
     const btnNuovaLettura = document.getElementById('btn-nuova-lettura');
     let btnAnnulla = null;
     let formArticolo = null;
@@ -11,9 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!cardContainer) return;
 
+    // Genera il markup del form quando serve
     const formMarkup = () => `
         <div id="form-nuova-lettura" class="form-wrapper">
-            <div class="form-container" style="max-width:600px; margin:0 auto; padding:20px;">
+            <div class="form-container" >
                 <h3>Carica una nuova lettura</h3>
                 <form id="form-articolo" enctype="multipart/form-data">
                     <label for="titolo-lettura">Titolo</label>
@@ -42,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     `;
 
+    // Mostra o crea il form di pubblicazione
     const toggleForm = () => {
         if (!auth || !auth.isAuthenticated()) {
             alert('Devi essere registrato per caricare articoli');
@@ -49,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // se non esiste ancora, crealo
+        // Creazione del form solo al primo click
         if (!formNuovaLettura) {
             if (!formPlaceholder) return;
             formPlaceholder.innerHTML = formMarkup();
@@ -57,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formArticolo = document.getElementById('form-articolo');
             btnAnnulla = document.getElementById('btn-annulla');
 
-            // submit dinamico
+            // Invio del form
             if (formArticolo) {
                 formArticolo.addEventListener('submit', async (e) => {
                     e.preventDefault();
@@ -92,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // annulla dinamico
+            // Chiude il form senza salvare
             if (btnAnnulla) {
                 btnAnnulla.addEventListener('click', () => {
                     if (formNuovaLettura) formNuovaLettura.classList.add('hidden');
@@ -108,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnNuovaLettura.addEventListener('click', toggleForm);
     }
 
+    // Carica gli articoli dal backend
     async function caricaArticoli(query = '') {
         try {
             const url = query
@@ -122,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            // Crea le card per ogni articolo
             cardContainer.innerHTML = articoli.map((articolo) => {
                 const immagine = articolo.immagine || '/img/default.jpg';
                 const data = new Date(articolo.data_creazione).toLocaleDateString('it-IT');
@@ -143,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Ricerca in tempo reale
     if (cercaBlog) {
         cercaBlog.addEventListener('input', (e) => {
             const query = e.target.value.trim();
@@ -150,5 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Caricamento iniziale
     caricaArticoli();
 });
